@@ -1,0 +1,245 @@
+{
+  "archive": {
+    "data": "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",
+    "format": "exposure-journal-1",
+    "sha256": "496597ae93bb6c222de01817a9b39687ea4b7ba24088d41b7a3110d312f6666c"
+  },
+  "requests": [
+    [
+      "feed",
+      "/advisories",
+      {
+        "advisory_id": "A",
+        "day": 0,
+        "severity": 90,
+        "likelihood": 0,
+        "package": "p",
+        "ranges": [
+          {
+            "introduced": null,
+            "fixed": "2.0.0"
+          }
+        ]
+      },
+      "adv",
+      201,
+      {
+        "advisory": {
+          "advisory_id": "A",
+          "exploited_day": null,
+          "likelihood": 0,
+          "package": "p",
+          "published_day": 0,
+          "ranges": [
+            {
+              "fixed": "2.0.0",
+              "introduced": null
+            }
+          ],
+          "severity": 90
+        }
+      }
+    ],
+    [
+      "scanner",
+      "/deployments/d1/scans",
+      {
+        "day": 0,
+        "packages": [
+          {
+            "package": "p",
+            "version": "1.0.0"
+          }
+        ]
+      },
+      "fail",
+      409,
+      {
+        "error": {
+          "code": "unknown_release",
+          "message": "unknown release"
+        }
+      }
+    ],
+    [
+      "feed",
+      "/releases",
+      {
+        "package": "p",
+        "version": "1.0.0",
+        "day": 0
+      },
+      "one",
+      201,
+      {
+        "release": {
+          "day": 0,
+          "package": "p",
+          "version": "1.0.0"
+        }
+      }
+    ],
+    [
+      "feed",
+      "/releases",
+      {
+        "package": "p",
+        "version": "2.0.0",
+        "day": 0
+      },
+      "two",
+      201,
+      {
+        "release": {
+          "day": 0,
+          "package": "p",
+          "version": "2.0.0"
+        }
+      }
+    ],
+    [
+      "feed",
+      "/releases",
+      {
+        "package": "p",
+        "version": "3.0.0",
+        "day": 0,
+        "ecosystem": "plain"
+      },
+      "old-schema",
+      422,
+      {
+        "error": {
+          "code": "validation_failed",
+          "message": "validation failed"
+        }
+      }
+    ],
+    [
+      "scanner",
+      "/deployments/d1/scans",
+      {
+        "day": 0,
+        "packages": [
+          {
+            "package": "p",
+            "version": "1.0.0"
+          }
+        ]
+      },
+      "scan",
+      200,
+      {
+        "deployment": {
+          "criticality": 2,
+          "deployment_id": "d1",
+          "last_scan_day": 0,
+          "packages": [
+            {
+              "package": "p",
+              "version": "1.0.0"
+            }
+          ],
+          "team_id": "red",
+          "windows": [
+            0,
+            1
+          ]
+        }
+      }
+    ],
+    [
+      "ops",
+      "/deployments/d1/changes",
+      {
+        "day": 0,
+        "criticality": 4
+      },
+      "crit",
+      200,
+      {
+        "deployment": {
+          "criticality": 4,
+          "deployment_id": "d1",
+          "last_scan_day": 0,
+          "packages": [
+            {
+              "package": "p",
+              "version": "1.0.0"
+            }
+          ],
+          "team_id": "red",
+          "windows": [
+            0,
+            1
+          ]
+        }
+      }
+    ],
+    [
+      "ops",
+      "/plans",
+      {
+        "day": 0,
+        "slots": 1
+      },
+      "plan",
+      201,
+      {
+        "plan": {
+          "day": 0,
+          "slots": 1,
+          "upgrades": [
+            {
+              "deployment_id": "d1",
+              "package": "p",
+              "version": "2.0.0"
+            }
+          ]
+        }
+      }
+    ],
+    [
+      "feed",
+      "/advisories/A/exploited",
+      {
+        "day": 1
+      },
+      "flag",
+      200,
+      {
+        "advisory": {
+          "advisory_id": "A",
+          "exploited_day": 1,
+          "likelihood": 0,
+          "package": "p",
+          "published_day": 0,
+          "ranges": [
+            {
+              "fixed": "2.0.0",
+              "introduced": null
+            }
+          ],
+          "severity": 90
+        }
+      }
+    ],
+    [
+      "ops",
+      "/tokens",
+      {
+        "day": 8,
+        "role": "feed",
+        "token": "new"
+      },
+      "rotate",
+      200,
+      {
+        "token": {
+          "day": 8,
+          "role": "feed"
+        }
+      }
+    ]
+  ]
+}

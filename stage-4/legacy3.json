@@ -1,0 +1,238 @@
+{
+  "archive": {
+    "data": "AAABdHsiZGVwbG95bWVudHMiOlt7ImNyaXRpY2FsaXR5IjoyLCJkZXBsb3ltZW50X2lkIjoiZDIiLCJ0ZWFtX2lkIjoiYmx1ZSIsIndpbmRvd3MiOlswLDFdfSx7ImNyaXRpY2FsaXR5IjoyLCJkZXBsb3ltZW50X2lkIjoiZDEwIiwidGVhbV9pZCI6InJlZCIsIndpbmRvd3MiOlswLDFdfSx7ImNyaXRpY2FsaXR5IjoyLCJkZXBsb3ltZW50X2lkIjoiZDEiLCJ0ZWFtX2lkIjoicmVkIiwid2luZG93cyI6WzAsMV19XSwiZmVlZF90b2tlbiI6ImZlZWQiLCJvcHNfdG9rZW4iOiJvcHMiLCJzY2FubmVyX3Rva2VuIjoic2Nhbm5lciIsInRlYW1zIjpbeyJ0ZWFtX2lkIjoicmVkIiwidG9rZW4iOiJyZWQifSx7InRlYW1faWQiOiJibHVlIiwidG9rZW4iOiJibHVlIn1dfQAAALZ4AaWOwQ6CMAyG7z5GzwtObu7mcxBiJivQMBnZBoEQ3t1OY/BgvHha97df+xVQIxoQ/WitAG0mEHDkh4LzhAFELk/lYU2dFC2g9vpKBhRcmMDKhSVEvPO/Re/6lM2DdRTRXI1m7HXAUoeWWueYlAIGXXW6QaYGJobxZim0b4L7XvcNS6hihZpm9lSQZzKTPEx99M6MVQrT7q0UEHBCT5GvneW2fVjvpk8X3vzN+KfcPyoPurp1nAAAAJJ4AU2MwQrCMBBE736FzDnYFryYXylFQrJqabop2VYJJf/uCgoeZ+bN6yHeMVOG4S1Gg5sbIwyaQEtMZSZepQld86EE5txehsMOyjll2B0+BYLFxhOnF18zRXJC+p9JxN3/tuNvq1UFwRXY1mBxflJMYHu1+iRFVprV+KCcWD1fQJtF05OyjNpbdKcWdahvWcZAIgAAAGl4AZ3MMQ6DMBBE0T7HmHoFhtJXQRQWTALC2MgLkRDi7myRE6ScJ/3p8CZHSDpiFORECOrCyKBUSOua/nXhB/AXxnDCOwGHrKfuXOExseRk4RaGJXxostn6suhs7tFUDvdtP3/HD0xNNDUAAABoeAGdzDsKhEAQhOF8j1Fxg49wriIGg5YPHB2Z1l1E5u524Ak2rA/+ajCQPWQ7QxAcvwhBkRjolQqpy6r93HgB7kbvL7hSwC7qpQdXOExMcbNw993iR5rstr5MOps71MjZXv5MH5s8M5MAAACOeAFVjcEKwjAQRO9+hcw5olRP+ZVSZEm2Npg2dbctlNJ/d0UvHoeZ96ZGyxzhhjlnh5LjSUPHPcHhLJyZlBXuVlXNYQOLFIHfEEpkeCyUU6QpleHeUsofD3pWpcd/e/y1+26SSCv8xYFD0VUn7k3UsZTB4JHC8wuPloRfcxL793XjsLCoPdn6iv0N+xo85AAAAKZ4Aa2OQQrDIBRE971FZy3EZOlVQgiin1ZqNPhtQwjevdoW2gN0OTPvz/wRbHQIlCDC3XvxkhDoLK0+7guFzJ3tu0YxxCDldDrwDaEOmOSyM9q7vEMN4iednYWC7Wuh15zn1jJbXTEpsGpz0xdiqPEAmcg7Z1oqf6UUQz35ANVZq3pQYld9BXnuUSaBTHp5LySyldhcsHFrfVL0Uynt0f9slScWiGDyAAAAqngBVY/BCsMgEETv/YvuWYiWnvyVEMKiSyM1KmobQvDfu0kLbY8783Z2toeYCojw8F6Aya6CgM5S8nGdKdTSWdWZCcONmLpIOZw2+Nqgt2PJGfSurqCv4scdnQUNVnGkx1LHYjCMFhmTAhKaO+6put+ATCxrqTQzP1GOgVc+ACuJpyfl4ljXIM8K2iCgEs7vC5ksE4sLNi57nhRqaI2L7v/8VTtutxc4IVC2AAAAgHgBXc3BCoMwEATQez9jzoEaj/kVkRLMYqUxWbKxECT/7kpvPS3zFmYmZBaYdMRowNEnGDzvqzgOdn6cP3Ungm9wg4HEXAXOGhy8Fh9Iw6Rv4pjbTqm+tgCHYLWKlixNKu0Kbyr5rme/fPxKKqzpS0U2dYcRfe5dB/+H+gUCGTSZAAAArngBRU87DoMwDN17DM8RpGzNxjkQqlJiwCIlKAkIhHL3OqJVN/t9/J4b6BENiHm1VkBv9QACSm02Cs4ThrIucV+so5hVlZTt7YQvfYD6z08yoKBmN3YuHCHim/cRvZsz9rvxNJptdwGWJrQ0Osc2KWDR3aQHZMvC8mV9WQojmkvOvNfzgAFUc0JPO3dRUBWykCymOXpn1i6D+Y3UCgi4oafIUQ+ZEle+YtMHaf5PRgAAAGd4AZ2MSwqAIBRF5y3jjh8lDt1KNBB7fbBMtAIJ995rC00unAPn9piYR1C4to0QZUHoig0+g7RSQ/PgI5gHoy0wmsDuyCWfvMNg4XQESaJ13s4sJgrdnPIq3kCjVrn4lbYK9QXP7DH7AAAAZHgBi1YqSU3MVdJRKkpNAZIZ+TkgSj+tKDW1KrVYScfIwDCWq1oJwleyqlZKSaxUsjLWUUpJLcjJr8xNzSuJz0xRslJKMQTqSyvKz1WyMtdRKs0rycxRsrKorQVqJlELACXBLbcAAABTeAGLVsovKFbSySvNydFRKsovSSxJVdJR0i/Jz07NA4obGRjEclUrgblKVtVKKYmVSlYWIJU5qUpWSmmpqSlKtbVAFdgkdGD6lPJSy5VqARwZIWoAAABTeAGLVsovKFbSySvNydFRKshJzMtLTVHSUdIHMYHiRgaGsVzVYAklq2qllMRKJSsLHaXinPySYiUrQx2l0oL0osSUVCAnOra2FqgUXUktAPt1Hu4AAAB/eAFNjcsKwjAURPd+hcw6aAU3za+IyCUZH5g25V4rhJJ/N6KI2zlzZg44kxFunFNyiPMEh60yUYwGt+/642oBVbPCLwg5Eh6SlBLL6VtsPgaayeUPrn+w1jYRpcD3nQNDtmIPDm3nSs1jkycJ94/8/n9S7dZyj92mQ30BOls1RgAAAI54AcWOQQ6CMBBF9x7jrydRcOVchbBoYNDGWnAKRtJwd6fBhTdw+2b++785EwaRHhSXEAhumkA4qgRxSRKoPlXtIeMLwBm9W8EXgnRjWtMsDzBuomO04OS6u7uKkV2k8ly8moeb/HMsHepiecwY/Nv6ee/3cdaxX7pCUGHbWsJLNHnTM2oDNua/Cz6NBmOtAAAAuHgBpY7BDoIwDIbvPkbPC05MPHD0NQghkxVomIxsg0AI725BDR6MF29t839/v/QsoETUINreGAFXEHBUeiBvHaEHEctTdpjhdZog2eecNCQbgYX1kw94571GZ1tuwbEzlgLqXCvGnvWGGjRUW8ukFNCpolEVMtUx0fU3Q75+EycOONVWbJGkM5Q0smYCcSQjyWlqg7O6L9bjWr5kAjwO6Cjwu4tclg/tXXWTWau/Of/U+8flAapwdWAAAAC4eAHFj8FqwzAQRO/5jDkvsZX0pF8JxizSkojKstEqCcbo3yPTQtpTjz3uzrxh5nImqOOUJIPSPUZCSFo4RhA6L0uc10lS0c6bbjcq6NT3w2HDW4Td4HIowXEMZYX9oB/qGDwsvGmBkbWMe8roudmMISzsPvkqCnvZIG7WVYtMDbhJnlNjvg3tw8vS7odkDU2xOKHSX8xvwhx71IFQhKevWll8y3yG5Ofn3qEnM9S6r/vHgvUFaySFIQAAAHl4AVWOQQrCMBBF955C/joQW11l6TVEZOhMZWBMJKmlpeTubdGN6/f479/ODr0Iw8WPmUPR2AkcPPGoJWWV4q9eprclHXbt0rb3wwLJOWWEBV1iQcBIpkyDpvjoSW038ZJS6PlPjz9a6zbCNCM024NvNTSnugKfszATAAAAs3gBRY9NCoMwEIX3Pcasg6a2dOHSa4hIakYdTE1Ioiji3TsBS3fz8715b+qHgB5Rg5gXYwR4dNZHEJArvVKwnjDkVY6bM5Zi4gopm9sB13qH8l+3pKGEitXY2bCHiB/uR/R2TrPfjVYrlt2fAgxNaGi0lnVSgFPdpAZkjWPeLW9DYUR98Qx4NQ8YoKwP6GnjNCUUmcwk0zRHb/XSpWF65WwEBFzRU2SzlzxPDn0Zn1+M2VE/AAAAuHgBhY/BysIwEITvPsacg20UPORVpJQlWTSYJqGJSil5d1f/H0Q8eNyd+YaZ414h5QIVryEoXLOjylDoHOeQloljLZ3TnT1TPLH4dn0/bFa8ZZgVdvbVWwq+LjCS+FZH72DgtEQGKnUsluLoSGxaK2SyF3rGmuMKtqkspfIkwJnnFIX5N8iHcpb7xnPxohjs0NQv5pPQ2x5tUKhM01+tmZ1k3n106f7s0Cs9tCbrvva8Ch/aA6gJY1kAAAB0eAE9y0EKwjAQRuG9p5B/PRCLujBXKUWGZBBxkpRMXJSSu7d14fbxvfFKsMA5SwXlrypBuQkILsqsZUmSm7k4uEMZ6HZ5TKcVUmup8CtCiQIPa6zybO90rEnM+PXP51/ufd8iL/DDnTBz+OzE4Mepb4UPLBAAAABUeAGLNtZRyi8oVtLJK83J0VEqMLRQ0lHSL8hJzAOKGRkYxnJVK4F4SlbVSimJlUpWhhY6SsU5+SXFQKaOUmlBelFiSiqQEx1bWwtUi6GmFgCZwR2m",
+    "format": "exposure-journal-3",
+    "sha256": "854ba59ffa1d9cd925223800c987796e0f327b89dc8b89dab690a07e638dd45f"
+  },
+  "requests": [
+    [
+      "new",
+      "/releases",
+      {
+        "package": "app",
+        "version": "2",
+        "ecosystem": "heron",
+        "day": 9,
+        "requires": [
+          {
+            "package": "p",
+            "range": {
+              "introduced": "1",
+              "fixed": null
+            }
+          }
+        ]
+      },
+      "app",
+      201,
+      {
+        "release": {
+          "day": 9,
+          "ecosystem": "heron",
+          "package": "app",
+          "requires": [
+            {
+              "package": "p",
+              "range": {
+                "fixed": null,
+                "introduced": "1"
+              }
+            }
+          ],
+          "version": "2"
+        }
+      }
+    ],
+    [
+      "new",
+      "/advisories",
+      {
+        "advisory_id": "B",
+        "day": 10,
+        "severity": 60,
+        "likelihood": 0,
+        "package": "p",
+        "ranges": [
+          {
+            "introduced": null,
+            "fixed": "2.0.0"
+          }
+        ],
+        "ecosystem": "heron"
+      },
+      "B",
+      201,
+      {
+        "advisory": {
+          "advisory_id": "B",
+          "ecosystem": "heron",
+          "exploited_day": null,
+          "likelihood": 0,
+          "package": "p",
+          "published_day": 10,
+          "ranges": [
+            {
+              "fixed": "2.0.0",
+              "introduced": null
+            }
+          ],
+          "severity": 60
+        }
+      }
+    ],
+    [
+      "scanner",
+      "/deployments/d1/scans",
+      {
+        "day": 11,
+        "packages": [
+          {
+            "package": "app",
+            "version": "2",
+            "ecosystem": "heron"
+          },
+          {
+            "package": "p",
+            "version": "1.0",
+            "ecosystem": "heron"
+          }
+        ]
+      },
+      "install",
+      200,
+      {
+        "deployment": {
+          "criticality": 4,
+          "deployment_id": "d1",
+          "last_scan_day": 11,
+          "packages": [
+            {
+              "ecosystem": "heron",
+              "package": "app",
+              "version": "2"
+            },
+            {
+              "ecosystem": "heron",
+              "package": "p",
+              "version": "1.0"
+            }
+          ],
+          "team_id": "red",
+          "windows": [
+            0,
+            1
+          ]
+        }
+      }
+    ],
+    [
+      "new",
+      "/advisories/B/exploited",
+      {
+        "day": 13,
+        "since": 10
+      },
+      "since",
+      422,
+      {
+        "error": {
+          "code": "validation_failed",
+          "message": "validation failed"
+        }
+      }
+    ],
+    [
+      "new",
+      "/advisories/B/exploited",
+      {
+        "day": 14
+      },
+      "report",
+      200,
+      {
+        "advisory": {
+          "advisory_id": "B",
+          "ecosystem": "heron",
+          "exploited_day": 14,
+          "likelihood": 0,
+          "package": "p",
+          "published_day": 10,
+          "ranges": [
+            {
+              "fixed": "2.0.0",
+              "introduced": null
+            }
+          ],
+          "severity": 60
+        }
+      }
+    ],
+    [
+      "ops",
+      "/deployments/d1/changes",
+      {
+        "day": 16,
+        "criticality": 3
+      },
+      "update",
+      200,
+      {
+        "deployment": {
+          "criticality": 3,
+          "deployment_id": "d1",
+          "last_scan_day": 11,
+          "packages": [
+            {
+              "ecosystem": "heron",
+              "package": "app",
+              "version": "2"
+            },
+            {
+              "ecosystem": "heron",
+              "package": "p",
+              "version": "1.0"
+            }
+          ],
+          "team_id": "red",
+          "windows": [
+            0,
+            1
+          ]
+        }
+      }
+    ],
+    [
+      "scanner",
+      "/deployments/d1/scans",
+      {
+        "day": 15,
+        "packages": []
+      },
+      "late",
+      409,
+      {
+        "error": {
+          "code": "stale_time",
+          "message": "stale time"
+        }
+      }
+    ],
+    [
+      "ops",
+      "/plans",
+      {
+        "day": 18,
+        "slots": 1
+      },
+      "p18",
+      201,
+      {
+        "plan": {
+          "day": 18,
+          "slots": 1,
+          "upgrades": []
+        }
+      }
+    ]
+  ]
+}
