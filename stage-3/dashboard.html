@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exposure · Fleet overview</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light;--bg:#f4f6f5;--paper:#fff;--ink:#152e30;--muted:#52686a;--line:#dce4e1;--teal:#08675f;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+[hidden]{display:none!important}
+svg{display:block;flex:none}
+.wrap{width:min(1180px,92%);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+header .wrap,.brand,.controls,.title,.tools,button,.status,.field,.metric dt,.table-tools{display:flex;align-items:center}
+header .wrap,.title,.tools,.table-tools{justify-content:space-between;gap:16px}
+header .wrap{min-height:72px}
+.brand{font-weight:700;letter-spacing:-.8px;font-size:22px;gap:10px}
+.brand small{font-size:14px;font-weight:500;letter-spacing:0;border-left:1px solid var(--line);margin-left:8px;padding-left:17px;color:var(--muted)}
+.status{font-size:13px;font-weight:550;gap:8px;color:var(--muted)}
+.status:before,.state:before{content:"";width:7px;height:7px;border-radius:50%;background:#86989a;flex:none}
+.connected .status:before{background:#0b8d76;box-shadow:0 0 0 4px #dbf5ec}
+h1,h2,p,dl,dd{margin:0}
+h1{font-size:clamp(28px,3vw,36px);line-height:1.16;letter-spacing:-1.3px}
+h2{font-size:20px;letter-spacing:-.55px}
+.eyebrow{font:600 11px/1.4 var(--mono);letter-spacing:1.65px;color:var(--teal);margin-bottom:13px;text-transform:uppercase}
+.hint{color:var(--muted);max-width:39ch;margin:14px 0 28px}
+.access{display:grid;grid-template-columns:1.06fr 1fr;max-width:920px;margin:clamp(54px,13vh,160px) auto 0;border-radius:21px;background:white;box-shadow:0 18px 56px #112c2a0c,0 2px 6px #112c2a05;border:1px solid var(--line);overflow:hidden}
+.login{padding:clamp(34px,5vw,68px) clamp(30px,4.2vw,56px);align-self:center}
+.tools{display:block}
+.art{position:relative;overflow:hidden;background:#0e393b}
+.art>svg{width:100%;height:100%;position:absolute;inset:0}
+label{font-weight:600;font-size:13px}
+.field{position:relative;margin:7px 0 16px}
+input,button,select{font:inherit;border:1px solid #c9d6d3;border-radius:9px;min-height:44px;background:white;color:var(--ink)}
+input{padding:10px 43px 10px 13px;width:100%;min-width:0;font:14px var(--mono)}
+input::placeholder{font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#708184}
+button,select{cursor:pointer;padding:9px 16px;font-weight:600;font-size:14px}
+button{gap:9px;justify-content:center}
+button:hover,select:hover{background:#f0f7f5}
+button:disabled{cursor:default;opacity:.65}
+:focus-visible{outline:3px solid #52bbaa;outline-offset:3px}
+#reveal{position:absolute;right:5px;border:none;padding:7px;min-height:32px;color:var(--muted)}
+#open{width:100%;background:var(--teal);color:white;border-color:transparent}
+#open:hover{background:#07564f}
+#error{color:#a12729;background:#fff0ef;padding:10px 14px;border-radius:8px;margin-top:12px;font-size:14px}
+#refresh{margin-left:10px}
+#refresh[hidden],body:not(.entered) #refresh{display:none}
+.entered .access{display:block;max-width:none;margin:37px 0 25px;box-shadow:none;background:transparent;border:0;border-radius:0;overflow:visible}
+.entered .login{padding:0}
+.entered .art,.entered .hint,.entered .eyebrow{display:none}
+.entered .tools{display:flex;align-items:center}
+.entered form{display:flex;align-items:center;gap:10px}
+.entered .field{margin:0;width:220px}
+.entered #open{width:auto}
+.entered #open svg{display:none}
+.entered #refresh{margin:0}
+.entered .field input,.entered button:not(#reveal){min-height:40px}
+#loading{text-align:center;padding:35px;font-size:15px;color:var(--muted)}
+#loading:before{content:"";display:inline-block;width:12px;height:12px;border:2px solid #b2d8d1;border-top-color:var(--teal);border-radius:50%;margin-right:10px;vertical-align:-2px;animation:rotate .8s linear infinite}
+@keyframes rotate{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#loading:before{animation:none}}
+.metrics,.panel{background:var(--paper);border:1px solid var(--line);border-radius:15px;box-shadow:0 2px 4px #19353504}
+.metrics{display:grid;grid-template-columns:.8fr 1.15fr 1fr 1fr 1.15fr;overflow:hidden;margin-bottom:26px}
+.metric{min-width:0;padding:24px 12px 24px clamp(16px,2.1vw,30px);position:relative}
+.metric+.metric:before{content:"";position:absolute;left:0;top:24px;bottom:24px;width:1px;background:var(--line)}
+.metric dt{gap:8px;color:var(--muted);font-size:14px;font-weight:500}
+.metric dd{font-size:clamp(25px,2.5vw,34px);line-height:1.2;font-weight:600;letter-spacing:-.9px;margin-top:10px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.metric:last-child{background:#113f40;color:#effbf7}
+.metric:last-child dt{color:#b6e4da}
+.metric:last-child:before{display:none}
+.metric:nth-child(3) svg{color:#a9630a}
+.metric:nth-child(4) svg{color:#bb4342}
+.panel{overflow:hidden;margin-bottom:52px}
+.table-tools{padding:20px 24px;flex-wrap:wrap}
+.table-tools p{font-size:13px;color:var(--muted);margin-top:3px}
+.table-tools label{color:var(--muted);font-weight:500;display:flex;align-items:center;gap:10px}
+select{font-size:14px;min-height:38px;padding:8px 26px 8px 12px}
+table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left}
+th{font-size:12px;color:#516467;background:#f7f9f8;font-weight:600;letter-spacing:.1px;padding:12px 14px}
+td,th{border-top:1px solid #e5ebe8}
+th:first-child,td:first-child{padding-left:24px}
+th:nth-child(3){width:21%}
+th:nth-child(5){width:11%}
+th:nth-child(6){width:16%}
+td{font:13px/1.55 var(--mono);padding:16px 14px;overflow-wrap:anywhere;vertical-align:middle}
+td:first-child{font-family:inherit;font-weight:600;font-size:14px}
+td:nth-child(2){color:#435c60}
+tbody tr:hover{background:#f7fbfa}
+.state{display:inline-flex;align-items:center;gap:7px;padding:4px 10px;border-radius:99px;background:#e6f4f0;color:#0c695a;font:600 12px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.state:before{background:currentColor;width:6px;height:6px}
+.overdue{background:#fff1d8;color:#8b4e03}
+.exploited{background:#fde8e8;color:#a52c3b}
+#empty{text-align:center;padding:68px 15px;border-top:1px solid var(--line);color:var(--muted)}
+#empty svg{margin:0 auto 15px;color:var(--teal)}
+#empty strong{display:block;font-size:18px;color:var(--ink);margin-bottom:4px}
+@media(max-width:955px){
+.entered .tools{display:block}
+.entered form{margin-top:20px}
+.entered .field{flex:1}
+.metric dt{font-size:13px}
+.metric dt svg{display:none}
+td,th{padding:13px 8px}
+th:first-child,td:first-child{padding-left:15px}
+}
+@media(max-width:740px){
+.access{max-width:460px;margin:36px auto 0;grid-template-columns:1fr}
+.art{grid-row:1;height:132px}
+.login{padding:30px 26px}
+header .wrap{min-height:62px}
+.brand small{display:none}
+.brand{font-size:20px}
+.entered .access{margin:26px 0 18px}
+.entered form{flex-wrap:wrap;gap:8px}
+.entered form>label{display:none}
+.entered .field{flex:1 0 100%}
+.entered #open,.entered #refresh{flex:1}
+.metrics{grid-template-columns:1fr 1fr;gap:0;margin-bottom:18px}
+.metric{padding:15px 18px}
+.metric:nth-child(odd):before{display:none}
+.metric:nth-child(3),.metric:nth-child(4){border-top:1px solid var(--line)}
+.metric:last-child{grid-column:span 2;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.metric:last-child dd{margin:0;min-width:0}
+.metric dt{flex:none}
+.metric dd{margin-top:5px}
+.table-tools{padding:18px;gap:12px}
+.table-tools label{width:100%;justify-content:space-between}
+.table-tools select{flex:1;max-width:240px}
+table,tbody{display:block}
+thead{display:none}
+tr{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px 18px;padding:16px 18px;border-top:1px solid var(--line)}
+td,td:first-child{padding:0;border:0;display:block}
+td:before{content:attr(data-label);display:block;font:500 12px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--muted);margin-bottom:2px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">
+    <svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true">
+      <rect width="36" height="36" rx="10" fill="#0b6059"/>
+      <path d="M7 13 18 7l11 6-11 6z" fill="#bdffda"/>
+      <path d="m7 18 11 6 11-6M7 23l11 6 11-6" fill="none" stroke="#bdffda" stroke-width="2.2" stroke-linejoin="round"/>
+    </svg>
+    Exposure <small>Operations</small>
+  </div>
+  <div role="status" id="status" class="status">Not connected</div>
+</div></header>
+<main class="wrap">
+  <section class="access">
+    <div class="login">
+      <div class="tools">
+        <div>
+          <div class="eyebrow">Operations dashboard</div>
+          <h1>Fleet overview</h1>
+          <p class="hint">Enter your operations token to review open exposures, deadlines and fleet risk.</p>
+        </div>
+        <form id="access" autocomplete="off">
+          <label for="token">Ops token</label>
+          <div class="field">
+            <input id="token" data-testid="dashboard-token" type="password" placeholder="Enter token" spellcheck="false" autocapitalize="off" autocomplete="off">
+            <button type="button" id="reveal" aria-label="Show token" aria-pressed="false">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.3"/></svg>
+            </button>
+          </div>
+          <button type="submit" id="open" data-testid="dashboard-open">Open
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
+          </button>
+          <button type="button" id="refresh" data-testid="dashboard-refresh">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M17 9a7 7 0 1 0-1.6 5.5M17 3v6h-6"/></svg>Refresh
+          </button>
+        </form>
+      </div>
+      <p role="alert" id="error" data-testid="dashboard-error" hidden></p>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 440 450" preserveAspectRatio="xMidYMid slice" fill="none">
+        <defs>
+          <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#b9ece2" opacity=".23"/></pattern>
+          <radialGradient id="glow"><stop stop-color="#17776b"/><stop offset="1" stop-color="#0e393b"/></radialGradient>
+          <linearGradient id="plate" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#6ff4ce" stop-opacity=".45"/><stop offset="1" stop-color="#9afada" stop-opacity=".08"/></linearGradient>
+          <g id="layer" stroke-linejoin="round"><path d="M0 -79 148 0 0 79 -148 0Z" fill="url(#plate)" stroke="#92efd4" stroke-width="1.4"/><path d="M-148 0v9L0 88l148-79V0L0 79Z" fill="#22665f" stroke="#62cbb2"/><path d="M-74 -39.5 74 39.5M-74 39.5 74 -39.5" stroke="#bafceb" stroke-opacity=".4"/></g>
+          <g id="point"><circle r="10" fill="#b1ffcf" opacity=".13"/><circle r="4" fill="#ceffd9" stroke="#e8fff1"/></g>
+        </defs>
+        <path fill="url(#glow)" d="M0 0h440v450H0z"/><path fill="url(#grid)" d="M0 0h440v450H0z"/>
+        <g transform="translate(220 222)">
+          <g stroke="#77dfc7" opacity=".27"><circle r="202"/><circle r="186" stroke-dasharray="2 7"/><path d="M-240-128 240 128M-240 128 240-128M0-240V240" stroke-dasharray="4 5"/></g>
+          <use href="#layer" y="61" opacity=".58"/><use href="#layer" opacity=".86"/><use href="#layer" y="-61"/>
+          <path d="M-148-61V61M148-61V61M0 18v122M-74-21V-100M74-21v-79M0-61v-93" stroke="#beffdf" stroke-dasharray="3 4"/>
+          <use href="#point" x="-74" y="-100"/><use href="#point" x="74" y="-100"/><use href="#point" y="-154"/><use href="#point" y="18"/><use href="#point" x="-148" y="61"/><use href="#point" x="148" y="61"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+  <div id="loading" role="status" hidden>Loading fleet…</div>
+  <div id="fleet" hidden>
+    <dl id="metrics" class="metrics" aria-label="Fleet summary"></dl>
+    <section class="panel" aria-labelledby="heading">
+      <div class="table-tools">
+        <div><h2 id="heading">Open exposures</h2><p id="count" aria-live="polite"></p></div>
+        <label>Ecosystem
+          <select id="filter" data-testid="exposures-ecosystem">
+            <option value="">All ecosystems</option>
+            <option value="plain">plain</option><option value="wren">wren</option>
+            <option value="heron">heron</option><option value="crane">crane</option>
+          </select>
+        </label>
+      </div>
+      <table id="table" aria-labelledby="heading">
+        <thead><tr><th>Deployment</th><th>Advisory</th><th>Package</th><th>Version</th><th>Fix by day</th><th>State</th></tr></thead>
+        <tbody data-testid="exposures" id="rows"></tbody>
+      </table>
+      <div id="empty" hidden>
+        <svg width="32" height="32" viewBox="0 0 32 32" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="14"/><path d="m9 16 5 5 9-10"/></svg>
+        <strong>No open exposures</strong><span id="emptyText"></span>
+      </div>
+    </section>
+  </div>
+</main>
+<script>
+const el = id => document.getElementById(id);
+const token = el('token'), filter = el('filter');
+const fields = [
+  ['day','Day','M3 5h18v16H3z M7 3v4m10-4v4M3 10h18'],
+  ['open_exposures','Open exposures','M3 5h18v14H3z M7 9h10M7 14h6'],
+  ['overdue','Overdue','M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 7v5l3 2'],
+  ['exploited_open','Exploited','M12 2 1.8 20h20.4z M12 9v4m0 3v.2'],
+  ['risk','Fleet risk','M2 13h5l3-9 4 16 3-10 2 3h3']
+];
+const headers = Array.from(document.querySelectorAll('th'), th => th.textContent);
+let pending;
+function clearFleet() {
+  el('fleet').hidden = true;
+  el('metrics').replaceChildren();
+  el('rows').replaceChildren();
+  document.body.classList.remove('connected');
+  el('status').textContent = 'Not connected';
+}
+function render(summary, result) {
+  const metrics = fields.map(([name, label, icon]) => {
+    const box = document.createElement('div');
+    box.className = 'metric';
+    box.innerHTML = '<dt><svg width="17" height="17" stroke="currentColor" fill="none" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icon+'"/></svg>'+label+'</dt><dd></dd>';
+    box.lastChild.dataset.testid = 'summary-' + name.replaceAll('_','-');
+    box.lastChild.textContent = summary[name];
+    return box;
+  });
+  const rows = result.exposures.map(item => {
+    const row = document.createElement('tr');
+    const id = 'exposure-' + item.deployment_id + '/' + item.advisory_id;
+    row.dataset.testid = id;
+    const state = item.exploited ? 'exploited' : item.overdue ? 'overdue' : 'open';
+    const values = [item.deployment_id, item.advisory_id, item.ecosystem+' '+item.package, item.version, item.fix_by, state];
+    values.forEach((value,i) => {
+      const cell = row.insertCell();
+      cell.dataset.label = headers[i];
+      if (i >= 2) cell.dataset.testid = id + '-' + ['package','version','due','state'][i-2];
+      if (i === 5) {
+        const pill = document.createElement('span');
+        pill.className = 'state ' + state;
+        pill.textContent = state;
+        cell.append(pill);
+      } else cell.textContent = value;
+    });
+    return row;
+  });
+  el('metrics').replaceChildren(...metrics);
+  el('rows').replaceChildren(...rows);
+  el('table').hidden = !rows.length;
+  el('empty').hidden = !!rows.length;
+  el('emptyText').textContent = filter.value ? 'Try another ecosystem to see more results.' : 'Refresh after the next scan to check for changes.';
+  el('count').textContent = result.has_more ? 'Showing the first 50 results' : rows.length + (rows.length === 1 ? ' result' : ' results');
+  document.body.classList.add('entered','connected');
+  el('status').textContent = 'Connected';
+  el('fleet').hidden = false;
+}
+async function load() {
+  pending?.abort();
+  const controller = pending = new AbortController();
+  const options = {signal: controller.signal, cache:'no-store', headers:{Authorization:'Bearer '+token.value}};
+  const query = filter.value ? '&ecosystem=' + encodeURIComponent(filter.value) : '';
+  clearFleet();
+  el('error').hidden = true;
+  el('loading').hidden = false;
+  el('status').textContent = 'Connecting';
+  async function read(url) {
+    const response = await fetch(url, options);
+    if (!response.ok) throw new Error([401,403].includes(response.status) ? 'token' : 'request');
+    // Keep arbitrarily large decimal days intact across JSON parsing.
+    const raw = await response.text();
+    return JSON.parse(raw.replace(/("(?:day|fix_by|opened_day)"\s*:\s*)(\d+)/g,'$1"$2"'));
+  }
+  try {
+    const [summary, result] = await Promise.all([read('/summary'), read('/exposures?limit=50'+query)]);
+    if (!controller.signal.aborted) render(summary, result);
+  } catch (error) {
+    if (controller.signal.aborted) return;
+    clearFleet();
+    el('error').textContent = error.message === 'token' ? 'Access denied. Enter a valid ops token.' : 'Could not load the fleet. Check your connection and try again.';
+    el('error').hidden = false;
+  } finally {
+    if (pending === controller) el('loading').hidden = true;
+  }
+}
+el('access').onsubmit = event => { event.preventDefault(); load(); };
+el('refresh').onclick = load;
+filter.onchange = load;
+token.oninput = () => {
+  pending?.abort();
+  clearFleet();
+  el('loading').hidden = el('error').hidden = true;
+};
+el('reveal').onclick = event => {
+  const show = token.type === 'password';
+  token.type = show ? 'text' : 'password';
+  event.currentTarget.setAttribute('aria-pressed', show);
+  event.currentTarget.setAttribute('aria-label', show ? 'Hide token' : 'Show token');
+};
+</script>
+</body>
+</html>
