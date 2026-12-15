@@ -8,7 +8,7 @@
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Planner** | `@hxu92521/factory-planner`<br>`2343a190-3198-41d0-a846-f6d6342dc4de` | `Codex`<br>`gpt-6.3-astra`<br>`Effort: high` | `approval_policy = never`<br>`danger-full-access` | `DuolaFactory Planner <planner@duolafactory.local>` | Verifies room roster, opens only the active stage spec, decomposes requirements into numbered clauses, delegates verbatim task + full spec in-room to `Builder` and `Checker`, audits pre-commit and post-commit diffs, freezes verified stage Git tree hashes before opening the next stage |
 | **Builder** | `@hxu92521/factory-builder`<br>`e83e8abb-83b1-4263-9ddb-38d2e6eae910` | `Codex`<br>`gpt-6.3-astra`<br>`Effort: high` | `approval_policy = never`<br>`danger-full-access` | `DuolaFactory Builder <builder@duolafactory.local>` | Copies the previous frozen stage directory forward, implements only the active `stage-N/` service (`Dockerfile`, `RUN.md`, source, unit/policy/browser tests), preserves earlier stage folders byte-for-byte, and commits append-only revisions without running the event harness |
-| **Checker** | `@hxu92521/factory-checker`<br>`e6cdd114-30fd-4c3d-bad5-c010d14d9bac` | `Antigravity` (`agy acp`)<br>ACP Model: `gemini-4-carbon` (`Effort: high`)<br>Executed ID: `gemini-4-carbon-high` | `approval_policy = approve-all`<br>`--dangerously-skip-permissions` | `DuolaFactory Checker <checker@duolafactory.local>` | Sole owner of the container and harness execution queue; writes an independent black-box verification suite in parallel while `Builder` codes, runs serialized `--mode isolated` container checks, upgrade migrations, crash-restart tests, multi-seed baseline simulations, and Playwright browser checks against the exact committed hash |
+| **Checker** | `@hxu92521/factory-checker`<br>`e6cdd114-30fd-4c3d-bad5-c010d14d9bac` | `Antigravity` (`agy acp`)<br>ACP Model: `gemini-4-carbon` (`Effort: high`)<br>Executed ID: `gemini-4-carbon-high` (`264/264` model turns) | `approval_policy = approve-all`<br>`--dangerously-skip-permissions` | `DuolaFactory Checker <checker@duolafactory.local>` | Sole owner of the container and harness execution queue; writes an independent black-box verification suite in parallel while `Builder` codes, runs serialized `--mode isolated` container checks, upgrade migrations, crash-restart tests, multi-seed baseline simulations, and Playwright browser checks against the exact committed hash |
 
 ### Autonomy & In-Room Collaboration Trail (`room.json`)
 
@@ -59,10 +59,10 @@ Before sealing the `Exposure` room, we ran two end-to-end 4-stage rehearsals on 
 
 In Stage 3, shipped checks cover only **8%** (`6` Stage 3 sample tests, `26` cumulative) of the full grading suite.
 
-1. **Candidate Passed 100% of Shipped Checks**: At `2026-12-14T17:55:26Z`, `Builder` committed Stage 3 candidate `d38e391538ddeae37178946514b29ec6ab9a2046`. Official cumulative isolated checks passed **`26/26`** (`8/8` Stage 1 + `12/12` Stage 2 + `6/6` Stage 3).
+1. **Candidate Passed 100% of Shipped Checks**: At `2026-12-14T17:55:17Z` (announced in-room at `17:55:26Z`), `Builder` committed Stage 3 candidate `d38e391538ddeae37178946514b29ec6ab9a2046`. Official cumulative isolated checks passed **`26/26`** (`8/8` Stage 1 + `12/12` Stage 2 + `6/6` Stage 3).
 2. **Adversarial Check Caught a `1.501s > 1.0s` Timeout**: While running its independent 17-item Stage 3 verification suite inside the `2 vCPU / 3 GiB` isolated container, `Checker` tested a **10-package intra-ecosystem dependency chain** where the final downstream package had no compatible release. Because `Builder`'s solver kept backtracking across equivalent upstream version combinations before discovering the dead-end leaf, `POST /plans` took **`1.501s`** (`2.022s` in local stress reproduction) — breaching the specification's strict `1.0s` per-request limit, which scores `0` on any broken held quarter.
 3. **In-Room Rejection With Minimal Reproduction**: At `18:15:59Z`, `Checker` formally rejected `d38e391` (`Stage 3 FAIL (failure 1/3)`) in the room with exact timing and root-cause evidence.
-4. **Append-Only Fix & ~2,000× Container Speedup**: At `18:18:38Z` (under 3 minutes later), `Builder` committed `867d86fb2b0e33abedca26c019c60919452b4444`, updating `stage-3/dependencies.py` and `stage-3/test_chains.py` to prune infeasible downstream dependency chains ahead of search and collapse equivalent version branches. Local 10-package latency dropped from **`2.022s` to `0.412ms`**, and isolated `2 vCPU` container latency dropped from **`1.501s` to `1ms`** (verified at `1ms` even on a 25-package dead-end chain and a 15-package unique-tail solvable chain in Stage 4). `Checker` verified `867d86f` at `18:30:17Z`, and `Planner` froze Stage 3 at `18:33:23Z`.
+4. **Append-Only Fix (`1.501s` Isolated Timeout → `1ms` Isolated Retest)**: At `18:18:30Z` (announced in-room at `18:18:38Z`), `Builder` committed `867d86fb2b0e33abedca26c019c60919452b4444`, updating `stage-3/dependencies.py` and `stage-3/test_chains.py` to prune infeasible downstream dependency chains ahead of search and collapse equivalent version branches. Local 10-package latency dropped from **`2.022s` to `0.412ms`**, and isolated `2 vCPU` container latency dropped from **`1.501s` to `1ms`** (verified at `1ms` even on a 25-package dead-end chain and a 15-package unique-tail solvable chain in Stage 4). `Checker` verified `867d86f` at `18:30:17Z`, `Planner` froze Stage 3 at `18:31:34Z` prior to reading `stage-4.md` (`18:31:39Z`), and posted the status recap at `18:33:23Z`.
 
 ### Secondary Catch — Stage 1 Pre-Commit `/health` Readiness Contract (`17:11:58Z`)
 
@@ -74,12 +74,12 @@ During Stage 1, `Planner` audited `Builder`'s working tree while checks were bei
 
 All four stage directories remained completely immutable once frozen (`git rev-parse <freeze_commit>:stage-N == git rev-parse HEAD:stage-N`):
 
-| Stage | Frozen Commit SHA-1 | Frozen At (UTC) | Immutable Git Tree SHA-1 (`HEAD:stage-N`) | Isolated Shipped Checks | Independent `Checker` Checks |
+| Stage | Frozen Commit SHA-1 | Frozen / Next-Spec Gate (UTC) | Immutable Git Tree SHA-1 (`HEAD:stage-N`) | Isolated Shipped Checks | Independent `Checker` Checks |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Stage 1** | `d4fd69bc6a18f2ace89f0c7c15c867705b204f1c` | `2026-12-14T17:30:43Z` | `2f6ac2cf51aedf3581db541e1d74631ff2ad0bc7` | **8/8** (`claimed: 1`, Stage 2 probe failed as expected) | **22/22** PASS |
-| **Stage 2** | `4f335528a7448642b78878f15563118b2bc300d3` | `2026-12-14T17:50:09Z` | `1bc66ed15208f02ef538c4bffc5f7ae847b20b21` | **20/20** (`8+12`, `claimed: 2`, Stage 1 upgrade + Stage 3 probe failed) | **22/22** PASS (incl. desktop/mobile `/dashboard`) |
-| **Stage 3** | `867d86fb2b0e33abedca26c019c60919452b4444`<br>*(after `d38e391` rejection)* | `2026-12-14T18:33:23Z` | `1ec9969a925b22c1ad1500f619c52d158fed18f4` | **26/26** (`8+12+6`, `claimed: 3`, Stage 2 upgrade + Stage 4 probe failed) | **17/17** PASS (`1ms` 10-pkg isolated chain) |
-| **Stage 4** | `950ed25e489a57d6d66fc9d81e8fd591b77f36e0` | `2026-12-14T18:54:52Z` | `44b621af5862264bc94c1b96fc59a0f14ff26556` | **32/32** (`8+12+6+6`, `claimed: 4`, Stage 3 upgrade) | **23/23** PASS (chained migrations, `SIGKILL`, UI, `world_4`) |
+| **Stage 1** | `d4fd69bc6a18f2ace89f0c7c15c867705b204f1c` | `17:30:43Z`<br>*(next spec `17:30:48Z`)* | `2f6ac2cf51aedf3581db541e1d74631ff2ad0bc7` | **8/8** (`claimed: 1`, Stage 2 probe failed as expected) | **22/22** PASS |
+| **Stage 2** | `4f335528a7448642b78878f15563118b2bc300d3` | `17:47:33Z`<br>*(next spec `17:47:41Z`; recap `17:50:09Z`)* | `1bc66ed15208f02ef538c4bffc5f7ae847b20b21` | **20/20** (`8+12`, `claimed: 2`, Stage 1 upgrade + Stage 3 probe failed) | **22/22** PASS (incl. desktop/mobile `/dashboard`) |
+| **Stage 3** | `867d86fb2b0e33abedca26c019c60919452b4444`<br>*(after `d38e391` rejection)* | `18:31:34Z`<br>*(next spec `18:31:39Z`; recap `18:33:23Z`)* | `1ec9969a925b22c1ad1500f619c52d158fed18f4` | **26/26** (`8+12+6`, `claimed: 3`, Stage 2 upgrade + Stage 4 probe failed) | **17/17** PASS (`1ms` 10-pkg isolated chain) |
+| **Stage 4** | `950ed25e489a57d6d66fc9d81e8fd591b77f36e0` | `18:54:52Z`<br>*(`Checker` PASS `18:54:08Z`)* | `44b621af5862264bc94c1b96fc59a0f14ff26556` | **32/32** (`8+12+6+6`, `claimed: 4`, Stage 3 upgrade) | **23/23** PASS (chained migrations, `SIGKILL`, UI, `world_4`) |
 
 ### Stage 4 Held-Out `world_4` Simulator Benchmarks (`Checker` Independent Audit)
 
@@ -109,9 +109,9 @@ Evaluated against a reference build of the Stage 4 starting policy using `world_
   - Output tokens: `140,276`
   - Reference API valuation: **`~$31.35`** (`$5.27` input + `$20.46` cache-read + `$5.61` output, valued at `harness/usage.py`'s published `gpt-6.2-astra` tier of `$8.00 / $0.40 / $40.00` per 1M tokens because `gpt-6.3-astra` has no separate row in `harness/usage.py`; executed under Codex subscription authentication).
 - **Antigravity ACP Seat (`Checker`, non-Claude/Codex harness disclosure per Participant Guide)**:
-  - Band `provider_session_id`: `7d4370ea-9f98-4563-907c-e3dcf7219407` (`265` model turns, `2026-12-14T17:07:04Z` → `2026-12-14T18:53:24Z`)
+  - Band `provider_session_id`: `7d4370ea-9f98-4563-907c-e3dcf7219407` (`264` model responses + `1` context-compaction checkpoint record = `265` accounting rows, `2026-12-14T17:07:04Z` → `2026-12-14T18:53:24Z`)
   - Configured Band ACP Model ID: `gemini-4-carbon` (`Effort: high`)
-  - Observed Execution Model ID in `transcript.jsonl`: `gemini-4-carbon-high` (`265/265` turns)
+  - Observed Execution Model ID in `transcript.jsonl`: `gemini-4-carbon-high` (`264/264` model responses; `1` `CHECKPOINT` entry carries `model: null`)
   - Host Hardware & Provider: Local `agy acp` client on Apple Silicon Mac (Colima Docker daemon configured with 6 CPUs / 14 GiB RAM; service containers capped at `2 vCPU / 3 GiB`), hosted Gemini inference under subscription authentication (no separate per-token API invoice; exact token consumption disclosed below)
   - Non-cached input tokens: `2,343,450`
   - Cached input tokens (`cache_read`): `61,822,240`
