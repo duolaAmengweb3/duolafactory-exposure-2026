@@ -1,0 +1,15 @@
+{
+  "workspace": "/Users/duola/Desktop/AI\u524d\u6cbf\u7ec4\u7ec7\u7533\u8bf7\u4e0e\u53c2\u4e0e/dark-factory-hackathon",
+  "sessions": 2,
+  "models": {
+    "gpt-6.3-astra": {
+      "input": 659024,
+      "cache_write": 0,
+      "cache_read": 51159040,
+      "output": 140276,
+      "first": "2026-12-14T17:05:59.530Z",
+      "last": "2026-12-14T18:54:54.878Z",
+      "sessions": 2
+    }
+  }
+}
